@@ -327,10 +327,6 @@ fetch('data/projects.json').then(r => r.json()).then(data => {
     idx.addEventListener('pointerleave', () => peek.classList.remove('on'));
     addEventListener('scroll', () => peek.classList.remove('on'), { passive: true });
   }
-
-  /* 合作者 */
-  const co = [...new Set(all.flatMap(p => p.collaborators || []))];
-  if (co.length) $('#with').textContent = '一起做的人：' + co.join('、');
 });
 </script>
 </body>
