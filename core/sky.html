@@ -370,7 +370,6 @@ function openCard(id){
     `<div class="in"><p class="meta">${roc(d.getFullYear(), d.getMonth()+1)}　${w.domains.map(esc).join("・")}　${esc(FORMATS[w.format] || "")}</p>` +
     `<h2>${esc(w.title)}</h2>` +
     `<ul class="feat">${(w.features || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>` +
-    (w.collaborators && w.collaborators.length ? `<p class="co">與 ${w.collaborators.map(esc).join("、")} 合作</p>` : "") +
     `<a class="go" href="${esc(w.url)}" target="_blank" rel="noopener">打開網站 ↗</a>` +
     (kin.length ? `<h3>相連</h3><ul class="kinl">${kin.map(k => `<li data-id="${esc(k.id)}" tabindex="0"><img src="shots/t/${esc(k.id)}.jpg" alt=""><span><b>${esc(by[k.id].title)}</b><small>${esc(k.label)}</small></span></li>`).join("")}</ul>` : "") +
     `</div>`;
