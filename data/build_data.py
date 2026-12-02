@@ -100,14 +100,12 @@ add(id="scales", title="年關：一桿「稱仔」", url="https://laisurjan.git
     category="language", format="game", domains=["國文", "歷史"], abilities=["C1"],
     tools=["canvas", "web-audio", "touch", "localStorage"],
     features=["像素地圖走路擺攤、躲巡警", "錢／身體／骨氣／妻子的心四條狀態", "十三種結局、結局圖鑑跨局保存"],
-    collaborators=["柯貞伊（花蓮高工）"],
     dates={"created": "2026-10-19", "updated": "2026-10-20", "approx": False})
 
 add(id="redbuilding", title="大觀園理家記", url="https://laisurjan.github.io/teacher/redbuilding/", source="github:Laisurjan/teacher/redbuilding",
     category="language", format="game", domains=["國文"], abilities=["C1", "C7"],
     tools=["firebase-firestore", "web-audio", "svg", "localStorage"],
     features=["逐月處理原著事件", "庫銀／體面／人心／告狀四條狀態", "通關解鎖王熙鳳模式", "成績登記"],
-    collaborators=["柯貞伊（花蓮高工）"],
     dates={"created": "2026-10-17", "updated": "2026-10-20", "approx": False})
 
 add(id="mengxi-optics", title="曲面鏡與透鏡 3D 實驗室", url="https://laisurjan.github.io/mengxi-optics-lab/", source="github:Laisurjan/mengxi-optics-lab",

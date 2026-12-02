@@ -650,9 +650,6 @@
         "錢／身體／骨氣／妻子的心四條狀態",
         "十三種結局、結局圖鑑跨局保存"
       ],
-      "collaborators": [
-        "柯貞伊（花蓮高工）"
-      ],
       "dates": {
         "created": "2026-10-19",
         "updated": "2026-10-20",
@@ -661,6 +658,7 @@
       "status": "live",
       "public": true,
       "local": false,
+      "collaborators": [],
       "notes": ""
     },
     {
@@ -689,9 +687,6 @@
         "通關解鎖王熙鳳模式",
         "成績登記"
       ],
-      "collaborators": [
-        "柯貞伊（花蓮高工）"
-      ],
       "dates": {
         "created": "2026-10-17",
         "updated": "2026-10-20",
@@ -700,6 +695,7 @@
       "status": "live",
       "public": true,
       "local": false,
+      "collaborators": [],
       "notes": ""
     },
     {
