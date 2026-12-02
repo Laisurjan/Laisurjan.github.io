@@ -155,17 +155,40 @@ add(id="good-traffic", title="花蓮 Good Traffic Auto", url="https://hlbh-good-
     local=True, dates={"created": "2026-10", "updated": "2026-10-29", "approx": True},
     notes="手機實機未測。GitHub repo 為 private。")
 
+add(id="campus3d", title="花蓮高商 3D 校園", url="https://laisurjan.github.io/teacher/campus3d/", source="github:Laisurjan/teacher/campus3d",
+    category="cross", format="sim", domains=["地理"], abilities=["C6", "C9"],
+    tools=["threejs", "webgl"],
+    features=["開場動畫：線條勾勒 → 校園安全地圖 → 立起來變成 3D 模型", "建築名稱與安全點位可開關", "放下街景小人，走進校園看現場", "依實地拍攝的照片與衛星圖建模"],
+    local=True, dates={"created": "2026-10-31", "updated": "2026-11-02", "approx": False},
+    notes="115/11/17 本人收錄。領域暫列地理，待本人確認。")
+
+add(id="campusgame", title="花蓮高商校園改造遊戲", url="https://laisurjan.github.io/teacher/campusgame/", source="github:Laisurjan/teacher/campusgame",
+    category="cross", format="game", domains=["地理"], abilities=["C3", "C4", "C6", "C7"],
+    tools=["threejs", "webgl", "firebase-firestore", "firebase-auth-google", "web-audio"],
+    features=["探勘：放下街景小人走校園，在有感覺的地方釘下心情", "改造：各組在固定預算內拆除、擺放物件，安心與散心兩個指數即時回饋", "展示：走進別組的方案投票，全班共創一座校園", "學校帳號登入、依名單分組，老師後台開班與切換階段", "改造前照片上傳對位，前後對照"],
+    local=True, dates={"created": "2026-11-05", "updated": "2026-11-10", "approx": False},
+    notes="115/11/17 本人收錄，與 campus3d 分開呈現。學生需學校帳號登入才能進班；領域暫列地理，待本人確認。合作教師姓名待本人確認是否列出。")
+
+add(id="game-cost", title="做交通遊戲的代價與反思", url="https://laisurjan.github.io/teacher/gpt-talk/why.html", source="github:Laisurjan/teacher/gpt-talk/why.html",
+    category="tools", format="slides", domains=["教師增能", "AI 協作"], abilities=["C8"],
+    tools=["touch-zoom"],
+    features=["公開兩個交通遊戲實際花掉的對話次數、AI 動工時間與月費", "課堂實測：新鮮感很快消退的觀察與相關研究", "設計前先找出紙本和講解做不到的教學內容", "最後一頁接到「免費版 GPT 做教學遊戲」"],
+    dates={"created": "2026-11-17", "updated": "2026-11-17", "approx": False},
+    notes="115/11/17 本人收錄於 app.js，115/12/02 補進本檔。tools 未逐項查證。")
+
 add(id="price-survey", title="說故事學行銷 × 實地詢價", url="https://laisurjan.github.io/price-survey/", source="github:Laisurjan/price-survey",
     category="cross", format="tool", domains=["商業"], abilities=["C5", "C6", "C7"],
     tools=["firebase-firestore", "xlsx"],
     features=["全聯、花蓮縣農會超市實地訪價", "手機即時填寫學習單、草稿／送出", "老師後台看全班、篩組別", "發布控制：組內互看／全班互看"],
     local=True, dates={"created": "2026-03-31", "updated": "2026-04-07", "approx": False},
+    status="retired", pending_reason="115/12/02 資安檢查後資料庫封存，網站已不能使用；本人決定不再展示。",
     notes="app.js 原寫純靜態，實際有 Firebase 後台。")
 
 add(id="magic", title="未來魔法使圖鑑", url="https://laisurjan.github.io/magic/", source="github:Laisurjan/magic",
     category="cross", format="quiz", domains=["生涯"], abilities=["C2"],
     tools=["static"],
     features=["十二種魔法學派對應能力傾向", "結果卡"],
+    status="retired", pending_reason="115/12/02 本人決定兩版只留新版（newmagic）。",
     dates={"created": "2025-12-10", "updated": "2025-12-10", "approx": False})
 
 add(id="newmagic", title="未來魔法使圖鑑・新版", url="https://laisurjan.github.io/newmagic/", source="github:Laisurjan/newmagic",
@@ -221,6 +244,10 @@ RELATIONS = [
     {"type": "same-method", "label": "同為結構化閱讀流程", "members": ["reading", "hlbh-reading"]},
     {"type": "same-method", "label": "同為原住民族歷史處境教材", "members": ["silent-valley", "lucky-island"]},
     {"type": "same-method", "label": "同用 OSM 路網與事故開放資料", "members": ["flood-map", "school-commute", "good-traffic"]},
+    {"type": "sequel", "label": "同一座 3D 校園模型：先看，再動手改", "from": "campus3d", "to": "campusgame"},
+    {"type": "sequel", "label": "前導簡報 → 實作簡報", "from": "game-cost", "to": "gpt-talk"},
+    {"type": "about", "label": "回頭算這兩個交通遊戲花了多少", "members": ["game-cost", "school-commute", "good-traffic"]},
+    {"type": "same-place", "label": "同一座校園", "members": ["noise-map", "campus3d", "campusgame"]},
 ]
 
 for p in P:

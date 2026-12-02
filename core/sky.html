@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寅夜星光・星空｜賴士鈞</title>
+<meta name="description" content="寅夜星光：一年裡的作品按完成日期排成一面星空，離中心越遠離國文課越遠，連成線的是同一種做法。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#060a1e; --bg2:#0c1230; --ink:#ece7dc; --dim:#8d897f; --line:rgba(236,231,220,.14); --hi:#f2b544; }
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:600}
+a{color:inherit}
+.page{max-width:1380px;margin:0 auto;padding:18px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.sky{position:relative;display:flex;justify-content:center}
+svg{display:block;width:min(100%,calc(100vh - 36px));height:auto;user-select:none}
+text{font-family:inherit}
+.ring{fill:none;stroke:rgba(236,231,220,.28);stroke-width:1;stroke-dasharray:1.5 5.5;animation:drift 120s linear infinite;transition:stroke .3s,stroke-width .3s}
+.ring.odd{animation-direction:reverse}
+.ring.lit{stroke:var(--hi);stroke-dasharray:none;stroke-opacity:.6}
+@keyframes drift{to{stroke-dashoffset:-700}}
+.rim{fill:none;stroke:rgba(236,231,220,.55);stroke-width:1.2}
+.tick{stroke:rgba(236,231,220,.55);stroke-width:1}
+.tick.empty{stroke:rgba(236,231,220,.2)}
+.mlabel{fill:var(--dim);font-size:13px;letter-spacing:.02em}
+.mlabel.empty{fill:rgba(141,137,127,.45)}
+.mcount{fill:var(--ink);font-size:11px}
+.lane-bg{fill:var(--bg)}
+.lane-label{fill:var(--dim);font-size:12.5px;letter-spacing:.06em;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.lane-label.home{fill:var(--ink)}
+.lane{transition:opacity .3s}
+.sector{fill:var(--ink);opacity:0;transition:opacity .3s}
+.sector.lit{opacity:.045}
+.future{fill:rgba(236,231,220,.03)}
+.pole-name{fill:var(--ink);font-size:38px;font-weight:900;letter-spacing:.08em}
+.pole-sub{fill:var(--dim);font-size:13px;letter-spacing:.14em}
+.pole-span{fill:var(--ink);font-size:13px;letter-spacing:.06em}
+.pole-dot{fill:var(--ink)}
+.cst{fill:none;stroke:var(--ink);stroke-width:1;stroke-opacity:.12;transition:stroke-opacity .25s,stroke-width .25s}
+.pic,.halo{transform-box:fill-box;transform-origin:center;transition:opacity .25s,transform .45s cubic-bezier(.2,.9,.3,1.15)}
+.pic{cursor:pointer}
+.halo{fill:none;stroke:rgba(236,231,220,.6);stroke-width:1;pointer-events:none;vector-effect:non-scaling-stroke;transition:opacity .25s,stroke .2s,transform .45s cubic-bezier(.2,.9,.3,1.15)}
+.lbl{fill:var(--ink);font-size:12.5px;cursor:pointer;transition:opacity .25s;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+.ptr{fill:none;stroke:var(--hi);stroke-width:1.5;stroke-dasharray:5 4;opacity:0;transition:opacity .2s;pointer-events:none}
+.ptr.on{opacity:1}
+svg.focus .cst{stroke-opacity:.035}
+svg.focus .cst.lit{stroke:var(--hi);stroke-opacity:.95;stroke-width:1.6}
+svg.focus .star .pic,svg.focus .star .lbl,svg.focus .star .halo{opacity:.18}
+svg.focus .star.lit .pic,svg.focus .star.lit .lbl,svg.focus .star.lit .halo{opacity:1}
+svg.focus .star.lit .halo{stroke:var(--hi);stroke-width:1.5}
+svg.focus .star.lit .lbl{fill:var(--hi)}
+svg.focus .star.lit .pic,svg.focus .star.lit .halo{transform:scale(1.22)}
+svg.focus .star.big .pic,svg.focus .star.big .halo{transform:scale(3.2)}
+svg.focus .star.big .halo{stroke-width:2}
+svg.focus .star.big .lbl{opacity:0}
+
+aside{padding-top:6px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;scrollbar-width:thin}
+.who{display:none}
+.moves{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.moves li{display:flex;align-items:baseline;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px;line-height:1.35;transition:color .2s}
+.moves li .n{margin-left:auto;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.moves li .g{width:9px;height:9px;border:1px solid var(--ink);transform:rotate(45deg);flex:none;position:relative;top:-1px}
+.moves li.lit{color:var(--hi)}
+.moves li.lit .g{border-color:var(--hi);background:var(--hi)}
+.how{margin:26px 0 0;color:var(--dim);font-size:13px;line-height:1.9}
+.how b{color:var(--ink);font-weight:600}
+.back{display:inline-block;margin:0 0 16px;font-size:14px;text-decoration:none;color:var(--dim);letter-spacing:.08em;transition:color .2s}
+.back:hover{color:var(--hi)}
+.back b{color:var(--ink);font-weight:900;letter-spacing:.14em;margin-left:6px;transition:color .2s}
+.back:hover b{color:var(--hi)}
+
+/* 相連：點選的那顆和它有關的星 */
+.rel{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:2 5;stroke-linecap:round;pointer-events:none}
+svg.focus .star.kin .pic,svg.focus .star.kin .lbl,svg.focus .star.kin .halo{opacity:1}
+svg.focus .star.kin .halo{stroke:var(--ink);stroke-width:1.4}
+
+/* 作品卡：說明、連結、相連的作品 */
+.card{position:relative;margin:0 0 20px;border:1px solid rgba(236,231,220,.3);background:var(--bg2)}
+.card[hidden]{display:none}
+.card .x{position:absolute;right:6px;top:6px;z-index:2;width:30px;height:30px;border:0;background:rgba(6,10,30,.72);color:var(--ink);font:inherit;font-size:18px;line-height:1;cursor:pointer}
+.card .shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#03061a}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.card .shot:hover img{transform:scale(1.04)}
+.card .in{padding:14px 16px 16px}
+.card .meta{margin:0 0 4px;font-size:12px;color:var(--dim);letter-spacing:.06em;padding-right:26px}
+.card h2{margin:0 0 10px;font-size:21px;font-weight:900;line-height:1.3;letter-spacing:.04em}
+.card .feat{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.7}
+.card .feat li{padding-left:14px;position:relative}
+.card .feat li::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:1px;background:var(--dim)}
+.card .co{margin:8px 0 0;font-size:13px;color:var(--dim)}
+.card .go{display:block;margin:14px 0 0;padding:10px 14px;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;letter-spacing:.1em;text-decoration:none;text-align:center;transition:background .2s}
+.card .go:hover{background:var(--hi)}
+.card h3{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--dim);letter-spacing:.2em}
+.kinl{list-style:none;margin:6px 0 0;padding:0}
+.kinl li{display:flex;gap:11px;align-items:center;padding:7px 0;cursor:pointer;border-bottom:1px solid var(--line)}
+.kinl li:last-child{border-bottom:0}
+.kinl img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:1px solid rgba(236,231,220,.4)}
+.kinl b{display:block;font-size:14px;font-weight:900;line-height:1.35;transition:color .2s}
+.kinl small{display:block;font-size:12px;color:var(--dim);line-height:1.5}
+.kinl li:hover b{color:var(--hi)}
+
+/* 進場：指針從年初掃到現在，掃過的星依完成日期一顆顆亮起 */
+.hand{stroke:var(--hi);stroke-width:1.4;opacity:0;transform-origin:500px 500px;pointer-events:none}
+svg.intro{pointer-events:none}
+svg.intro .hand{opacity:.9;animation:sweep var(--t) linear forwards}
+svg.intro .star{opacity:0;animation:rise .7s ease forwards;animation-delay:var(--d)}
+svg.intro .star .pic,svg.intro .star .halo{animation:pop .9s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:var(--d)}
+svg.intro .cst{stroke-dasharray:1;stroke-dashoffset:1;animation:drawl 1.5s ease forwards;animation-delay:var(--d)}
+@keyframes sweep{from{transform:rotate(0deg)}to{transform:rotate(var(--sw))}}
+@keyframes rise{to{opacity:1}}
+@keyframes pop{from{transform:scale(.15)}}
+@keyframes drawl{0%{stroke-dashoffset:1;stroke:var(--hi);stroke-opacity:.9}55%{stroke-dashoffset:0;stroke:var(--hi);stroke-opacity:.9}100%{stroke-dashoffset:0}}
+.skip{position:absolute;right:4px;bottom:4px;font:inherit;font-size:13px;color:var(--dim);background:none;border:0;cursor:pointer;letter-spacing:.1em;opacity:0;pointer-events:none;transition:opacity .3s,color .2s}
+.skip.on{opacity:1;pointer-events:auto}
+.skip:hover{color:var(--ink)}
+
+.tip{position:fixed;z-index:9;max-width:280px;background:var(--bg2);border:1px solid rgba(236,231,220,.25);padding:10px;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.tip.on{opacity:1}
+.tip h3{margin:0 0 2px;font-size:15px;font-weight:900;line-height:1.3}
+.tip p{margin:0;font-size:12px;color:var(--dim);line-height:1.6}
+.tip p.mv{color:var(--ink);margin-top:4px}
+.tip p.mv span{display:inline-block;margin-right:8px}
+
+@media (max-width:900px){
+  .lbl{display:none}.mlabel{font-size:24px}.mcount{font-size:20px}.lane-label{font-size:22px}.pole-name{font-size:44px}.pole-sub{font-size:16px}.pole-span{display:none}
+  .page{grid-template-columns:1fr;gap:12px;padding:12px 12px 40px}
+  svg{width:100%}
+  aside{order:2;position:static;max-height:none;overflow:visible}
+  .back{margin-bottom:8px}
+  .card{position:fixed;left:0;right:0;bottom:0;z-index:12;margin:0;max-height:64vh;overflow-y:auto;border-width:1px 0 0;box-shadow:0 -18px 50px rgba(0,0,0,.6)}
+  .card .shot{aspect-ratio:16/7}
+  .who{display:block;font-size:14px;color:var(--dim);margin:0 0 6px}
+  .moves li{font-size:14px;padding:8px 2px}
+  .tip{max-width:220px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sky"><svg id="sky" viewBox="0 0 1000 1000" role="img" aria-label="作品依完成日期排成一圈的星空"></svg><button class="skip" id="skip">略過 ›</button></div>
+  <aside class="side"></aside>
+</div>
+<div class="tip" id="tip"></div>
+<template id="side-tpl">
+  <a class="back" href="../">←<b>寅夜星光</b></a>
+  <p class="who"></p>
+  <div class="card" id="card" hidden></div>
+  <ul class="moves"></ul>
+  <p class="how">轉一圈，是一年。<br>離中心越遠，離國文課越遠。<br>連成一線的，是同一種做法。<br><b>點一顆星，看它和誰相連。</b></p>
+</template>
+<script>
+const MOVES = [
+  ["C3","動手驗證"], ["C6","從花蓮出發"], ["C1","站進別人的處境"], ["C4","全班即時看見彼此"],
+  ["C7","交到別人手上還能用"], ["C5","拆成能練的步驟"], ["C2","從熟悉搭到陌生"], ["C9","把脈絡畫出來"], ["C8","整理給別人用"],
+];
+/* 由內而外：離國文課越遠，半徑越大 */
+const LANES = [
+  ["國文課", ["國文"]],
+  ["歷史與原民", ["歷史","原住民族","地方學"]],
+  ["生涯與社會", ["生涯","SEL","性平","商業","媒體識讀"]],
+  ["地理與交通", ["地理","交通安全"]],
+  ["工具與表達", ["教師增能","AI 協作","學習歷程","閱讀","口語表達"]],
+];
+const START = [2025, 12], MONTHS = 12;      // 114/12 起，一圈十二個月
+const CX = 500, CY = 500, R_IN = 116, BAND = 60, R_RIM = 440, R_LABEL = 466;
+const A0 = -90;                             // 指標固定在正上方
+const LANE_ANGLE = -96;                     // 帶名放在還沒升起的那一格（11 點鐘方向）
+
+const roc = (y,m) => `${y-1911}/${m}`;
+const toDate = iso => new Date(iso.length === 7 ? iso + "-15" : iso);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pol = (deg, r) => { const a = deg * Math.PI / 180; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
+const rot = (x, y, deg) => { const a = deg * Math.PI / 180, dx = x - CX, dy = y - CY; return [CX + dx * Math.cos(a) - dy * Math.sin(a), CY + dx * Math.sin(a) + dy * Math.cos(a)]; };
+const laneOf = w => { const i = LANES.findIndex(l => l[1].includes(w.domains[0])); return i < 0 ? LANES.length - 1 : i; };
+const monthIndex = d => (d.getFullYear() - START[0]) * 12 + (d.getMonth() + 1 - START[1]);
+const angleOf = d => {
+  const dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  const f = 0.1 + 0.8 * (d.getDate() - 1) / Math.max(1, dim - 1);
+  return A0 + (monthIndex(d) + f) * (360 / MONTHS);
+};
+const phone = () => matchMedia("(max-width:900px)").matches;
+
+let works, pos = {}, lastIdx = 0, SWEEP = 330, REL = {}, FORMATS = {};
+const NOSHOT = new Set(["noise-map", "cloudes"]);   // 截圖是空白頁或登入頁的，卡片不放圖
+const INTRO = 5.6;                                  // 進場動畫秒數
+const svg = document.getElementById("sky"), tip = document.getElementById("tip");
+const LANEPOS = LANES.map((l, i) => { const [x, y] = pol(LANE_ANGLE, R_IN + BAND * (i + .5)); return [x, y, (l[0].length * 13 + 14) / 2]; });
+
+fetch("../data/projects.json").then(r => r.json()).then(d => {
+  works = d.projects.filter(p => p.public && p.status === "live").sort((a,b) => toDate(a.dates.created) - toDate(b.dates.created));
+  lastIdx = Math.max(...works.map(w => monthIndex(toDate(w.dates.created))));
+  SWEEP = (lastIdx + 1) * (360 / MONTHS);
+  FORMATS = d.formats || {};
+  // 明確的關聯（續作、同一課、同一門課……）整理成「每件作品 → 和它有關的作品」
+  const live = new Set(works.map(w => w.id));
+  const link = (a, b, label) => { if (a !== b && live.has(a) && live.has(b)) (REL[a] = REL[a] || []).push({ id: b, label }); };
+  (d.relations || []).forEach(r => {
+    if (r.from) { link(r.from, r.to, r.label); link(r.to, r.from, r.label); }
+    (r.members || []).forEach(a => r.members.forEach(b => link(a, b, r.label)));
+  });
+  layout(); draw(); legend(); bind(); intro();
+});
+
+/* ---------- 位置 ---------- */
+function layout(){
+  const groups = {};
+  works.forEach(w => { const d = toDate(w.dates.created); const k = laneOf(w) + "|" + monthIndex(d); (groups[k] = groups[k] || []).push(w); });
+  Object.values(groups).forEach(g => g.forEach((w, i) => {
+    const d = toDate(w.dates.created), lane = laneOf(w);
+    const off = g.length === 1 ? 0 : -16 + 32 * i / (g.length - 1);
+    const [x, y] = pol(angleOf(d), R_IN + BAND * (lane + .5) + off);
+    pos[w.id] = { x, y, r: 12 + 2.2 * w.abilities.length, lane, d, a: angleOf(d) };
+  }));
+  const P = works.map(w => pos[w.id]);
+  for (let it = 0; it < 80; it++){
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++){
+      const a = P[i], b = P[j], dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || .01, need = a.r + b.r + 5;
+      if (dist < need){ const push = (need - dist) / 2, ux = dx / dist, uy = dy / dist; a.x -= ux * push; a.y -= uy * push; b.x += ux * push; b.y += uy * push; }
+    }
+    P.forEach(p => LANEPOS.forEach(([lx, ly, lr]) => {   // 讓開帶名
+      const dx = p.x - lx, dy = p.y - ly, dist = Math.hypot(dx, dy) || .01, need = lr + p.r + 4;
+      if (dist < need){ p.x += dx / dist * (need - dist); p.y += dy / dist * (need - dist); }
+    }));
+    P.forEach(p => {
+      const dx = p.x - CX, dy = p.y - CY, rr = Math.hypot(dx, dy), lo = R_IN + BAND * p.lane + p.r + 2, hi = R_IN + BAND * (p.lane + 1) - p.r - 2;
+      const c = Math.min(hi, Math.max(lo, rr)); if (c !== rr){ p.x = CX + dx / rr * c; p.y = CY + dy / rr * c; }
+    });
+  }
+  labels();
+}
+// 標題位置以「轉完一年」的盤面計算（那是停下來最久的狀態），存成相對星心的位移
+function labels(){
+  const FS = 12.5, h = FS + 4, TH = 0;
+  const scr = {}; works.forEach(w => { const p = pos[w.id]; scr[w.id] = rot(p.x, p.y, TH); });
+  const boxes = works.map(w => { const [X, Y] = scr[w.id], r = pos[w.id].r; return [X - r - 2, Y - r - 2, X + r + 2, Y + r + 2]; });
+  const fixed = [[CX - 112, CY - 84, CX + 112, CY + 84]];
+  LANEPOS.forEach(([x, y, hw]) => fixed.push([x - hw, y - 12, x + hw, y + 12]));
+  const area = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const crowd = w => works.filter(v => v !== w && Math.hypot(scr[v.id][0] - scr[w.id][0], scr[v.id][1] - scr[w.id][1]) < 110).length;
+  [...works].sort((a, b) => crowd(b) - crowd(a)).forEach(w => {
+    const p = pos[w.id], [X, Y] = scr[w.id], len = w.title.length * FS * .92 + 4, g = p.r + 5, dg = p.r * .72 + 3;
+    const cands = [
+      ["start", g, 0], ["end", -g, 0], ["middle", 0, g + 6], ["middle", 0, -g - 4],
+      ["start", dg, dg + 4], ["start", dg, -dg - 4], ["end", -dg, dg + 4], ["end", -dg, -dg - 4],
+    ].map(([an, dx, dy]) => { const x = X + dx, y = Y + dy, x0 = an === "start" ? x : an === "end" ? x - len : x - len/2; return [an, dx, dy, [x0, y - h/2, x0 + len, y + h/2]]; });
+    let best = null, bestCost = Infinity;
+    cands.forEach((c, i) => {
+      let cost = boxes.reduce((s, b) => s + area(c[3], b), 0) + fixed.reduce((s, b) => s + area(c[3], b) * 4, 0) + i * 6;
+      const rr = Math.hypot(((c[3][0] + c[3][2]) / 2) - CX, ((c[3][1] + c[3][3]) / 2) - CY); if (rr > R_RIM - 10) cost += 2000;
+      if (cost < bestCost){ bestCost = cost; best = c; }
+    });
+    p.label = best; boxes.push(best[3]);
+  });
+}
+
+/* ---------- 畫 ---------- */
+let disc, stars = {};
+function draw(){
+  const o = [], months = [];
+  for (let i = 0; i < MONTHS; i++){ const y = START[0] + Math.floor((START[1] - 1 + i) / 12), m = (START[1] - 1 + i) % 12 + 1; months.push({ y, m, i }); }
+  o.push(`<g id="disc">`);
+  months.forEach(({i}) => {
+    const a0 = A0 + i * 30, a1 = a0 + 30, [x0,y0] = pol(a0, R_IN), [x1,y1] = pol(a0, R_RIM), [x2,y2] = pol(a1, R_RIM), [x3,y3] = pol(a1, R_IN);
+    o.push(`<path class="${i > lastIdx ? "future" : "sector"}" data-m="${i}" d="M${x0} ${y0}L${x1} ${y1}A${R_RIM} ${R_RIM} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${R_IN} ${R_IN} 0 0 0 ${x0} ${y0}Z"/>`);
+  });
+  for (let i = 0; i <= LANES.length; i++) o.push(`<circle class="ring${i % 2 ? " odd" : ""}" data-i="${i}" cx="${CX}" cy="${CY}" r="${R_IN + BAND * i}"/>`);
+  o.push(`<circle class="rim" cx="${CX}" cy="${CY}" r="${R_RIM}"/>`);
+  months.forEach(({y, m, i}) => {
+    const a = A0 + i * 30, empty = i > lastIdx || !works.some(w => monthIndex(pos[w.id].d) === i);
+    const [x0,y0] = pol(a, R_RIM - 7), [x1,y1] = pol(a, R_RIM + 7);
+    o.push(`<line class="tick${empty ? " empty" : ""}" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}"/>`);
+    const [lx, ly] = pol(a + 15, R_LABEL), [cx, cy] = pol(a + 15, R_RIM - 14);
+    o.push(`<g class="up" data-x="${lx}" data-y="${ly}"><text class="mlabel${empty ? " empty" : ""}" text-anchor="middle" dominant-baseline="middle">${roc(y, m)}</text></g>`);
+    o.push(`<g class="up" data-x="${cx}" data-y="${cy}"><text class="mcount" text-anchor="middle" dominant-baseline="middle">${works.filter(w => monthIndex(pos[w.id].d) === i).length || ""}</text></g>`);
+  });
+  // 星座：同一種做法，按時間一段一段連；每一段在後一顆星浮起時畫出
+  MOVES.forEach(([c]) => {
+    const ws = works.filter(w => w.abilities.includes(c));
+    for (let i = 1; i < ws.length; i++){
+      const a = pos[ws[i-1].id], b = pos[ws[i].id], L = Math.hypot(b.x - a.x, b.y - a.y).toFixed(1);
+      o.push(`<line class="cst" data-move="${c}" pathLength="1" style="--d:${delay(ws[i])}s" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`);
+    }
+  });
+  o.push(`<path id="ptr" class="ptr" d=""/>`);
+  o.push(`<g id="links"></g>`);
+  // 星：作品本身的縮圖，加標題；整組保持正立
+  works.forEach(w => {
+    const p = pos[w.id], id = esc(w.id), [anchor, dx, dy] = p.label;
+    o.push(`<g class="star up" data-id="${id}" data-x="${p.x}" data-y="${p.y}" style="--d:${delay(w)}s">`);
+    o.push(`<clipPath id="cp-${id}"><circle cx="0" cy="0" r="${p.r}"/></clipPath>`);
+    o.push(`<image class="pic" href="shots/t/${id}.jpg" x="${-p.r}" y="${-p.r}" width="${p.r * 2}" height="${p.r * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${id})"/>`);
+    o.push(`<circle class="halo" cx="0" cy="0" r="${p.r + .8}"/>`);
+    o.push(`<text class="lbl" x="${dx}" y="${dy}" text-anchor="${anchor}" dominant-baseline="middle">${esc(w.title)}</text>`);
+    o.push(`</g>`);
+  });
+  o.push(`</g>`);   // #disc
+  o.push(`<line id="hand" class="hand" x1="${CX}" y1="${CY - R_IN + 8}" x2="${CX}" y2="${CY - R_RIM - 8}"/>`);
+  // 固定不轉的：指標、極點的名字
+  LANES.forEach((l, i) => { const [x, y] = LANEPOS[i]; o.push(`<text class="lane lane-label${i === 0 ? " home" : ""}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${l[0]}</text>`); });
+  o.push(`<circle class="lane-bg" cx="${CX}" cy="${CY}" r="104"/>`);
+  const first = pos[works[0].id].d, last = pos[works[works.length-1].id].d, k = phone() ? 1.15 : 1;
+  o.push(`<circle class="pole-dot" cx="${CX}" cy="${CY - 52}" r="2.2"/>`);
+  o.push(`<text class="pole-name" x="${CX}" y="${CY + 2}" text-anchor="middle" dominant-baseline="middle">賴士鈞</text>`);
+  o.push(`<text class="pole-sub" x="${CX}" y="${CY + 36*k}" text-anchor="middle" dominant-baseline="middle">花蓮高商　國文科教師</text>`);
+  o.push(`<text class="pole-span" id="span" x="${CX}" y="${CY + 62*k}" text-anchor="middle" dominant-baseline="middle">${roc(first.getFullYear(), first.getMonth()+1)}　—　${roc(last.getFullYear(), last.getMonth()+1)}　·　${works.length} 件</text>`);
+  svg.innerHTML = o.join("");
+  svg.querySelectorAll(".up").forEach(el => el.setAttribute("transform", `translate(${el.dataset.x} ${el.dataset.y})`));
+  disc = document.getElementById("disc");
+  stars = {}; svg.querySelectorAll(".star").forEach(el => stars[el.dataset.id] = el);
+}
+
+/* ---------- 進場 ---------- */
+// 每顆星亮起的時間＝指針掃到它完成日期的那一刻
+function delay(w){ return (((pos[w.id].a - A0) / SWEEP) * INTRO).toFixed(2); }
+let introTimers = [];
+function intro(){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const span = document.getElementById("span"), full = span.textContent, f = pos[works[0].id].d, skip = document.getElementById("skip");
+  svg.style.setProperty("--t", INTRO + "s"); svg.style.setProperty("--sw", SWEEP + "deg");
+  svg.classList.add("intro"); skip.classList.add("on");
+  span.textContent = `${roc(f.getFullYear(), f.getMonth()+1)}　—`;
+  works.forEach((w, i) => introTimers.push(setTimeout(() => {
+    const d = pos[w.id].d;
+    span.textContent = `${roc(f.getFullYear(), f.getMonth()+1)}　—　${roc(d.getFullYear(), d.getMonth()+1)}　·　${i + 1} 件`;
+  }, delay(w) * 1000)));
+  const end = () => {
+    introTimers.forEach(clearTimeout); introTimers = [];
+    svg.classList.remove("intro"); skip.classList.remove("on"); span.textContent = full;
+    removeEventListener("keydown", end); skip.removeEventListener("click", end);
+  };
+  introTimers.push(setTimeout(end, (INTRO + 1.7) * 1000));
+  skip.addEventListener("click", end); addEventListener("keydown", end);
+}
+
+/* ---------- 互動 ---------- */
+let selected = null, touching = false;
+function bind(){
+  svg.addEventListener("pointerover", e => { const s = e.target.closest(".star"); if (s) focusWork(s.dataset.id, e); });
+  svg.addEventListener("pointermove", e => { if (tip.classList.contains("on") && !selected) place(e); });
+  svg.addEventListener("pointerout", e => { const s = e.target.closest(".star"); if (s && !touching){ if (selected) focusWork(selected); else clear(); } });
+  svg.addEventListener("pointerdown", e => { touching = e.pointerType === "touch"; });
+  svg.addEventListener("click", e => {
+    const s = e.target.closest(".star");
+    if (!s){ deselect(); return; }
+    select(s.dataset.id);
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") deselect(); });
+  document.addEventListener("click", e => { if (!e.target.closest("#sky,.moves,.tip,.card,.skip")) deselect(); });
+}
+function select(id){ selected = id; focusWork(id); openCard(id); }
+// 和這件作品相連的：先列明確的關聯，再補同一種做法裡時間上緊鄰的前後兩件
+function kinOf(id){
+  const w = works.find(x => x.id === id), out = [], seen = {};
+  const push = (kid, label) => { if (kid === id) return; if (seen[kid]) { if (!label.startsWith("同一種做法") && !seen[kid].label.includes(label)) seen[kid].label += "、" + label; return; } seen[kid] = { id: kid, label }; out.push(seen[kid]); };
+  (REL[id] || []).forEach(r => push(r.id, r.label));
+  const strong = out.length;
+  MOVES.filter(m => w.abilities.includes(m[0])).forEach(([c, name]) => {
+    const ws = works.filter(x => x.abilities.includes(c)), i = ws.indexOf(w);
+    [ws[i - 1], ws[i + 1]].forEach(n => { if (n && (seen[n.id] || out.length < Math.max(6, strong))) push(n.id, "同一種做法：" + name); });
+  });
+  return { all: out, strong: out.slice(0, strong).map(r => r.id) };
+}
+function openCard(id){
+  const w = works.find(x => x.id === id), d = pos[id].d, card = document.getElementById("card"), kin = kinOf(id).all;
+  const by = Object.fromEntries(works.map(x => [x.id, x]));
+  card.innerHTML =
+    `<button class="x" aria-label="關閉">×</button>` +
+    (NOSHOT.has(id) ? "" : `<a class="shot" href="${esc(w.url)}" target="_blank" rel="noopener"><img src="shots/${esc(id)}.jpg" alt=""></a>`) +
+    `<div class="in"><p class="meta">${roc(d.getFullYear(), d.getMonth()+1)}　${w.domains.map(esc).join("・")}　${esc(FORMATS[w.format] || "")}</p>` +
+    `<h2>${esc(w.title)}</h2>` +
+    `<ul class="feat">${(w.features || []).map(f => `<li>${esc(f)}</li>`).join("")}</ul>` +
+    (w.collaborators && w.collaborators.length ? `<p class="co">與 ${w.collaborators.map(esc).join("、")} 合作</p>` : "") +
+    `<a class="go" href="${esc(w.url)}" target="_blank" rel="noopener">打開網站 ↗</a>` +
+    (kin.length ? `<h3>相連</h3><ul class="kinl">${kin.map(k => `<li data-id="${esc(k.id)}" tabindex="0"><img src="shots/t/${esc(k.id)}.jpg" alt=""><span><b>${esc(by[k.id].title)}</b><small>${esc(k.label)}</small></span></li>`).join("")}</ul>` : "") +
+    `</div>`;
+  card.hidden = false; card.scrollTop = 0;
+  card.querySelector(".x").addEventListener("click", e => { e.stopPropagation(); deselect(); });
+  card.querySelectorAll(".kinl li").forEach(li => {
+    li.addEventListener("click", e => { e.stopPropagation(); select(li.dataset.id); });
+    li.addEventListener("keydown", e => { if (e.key === "Enter") select(li.dataset.id); });
+  });
+  if (!phone()) document.querySelector("aside").scrollTop = 0;
+}
+function closeCard(){ const c = document.getElementById("card"); if (c) c.hidden = true; }
+function focusWork(id, e){
+  const w = works.find(x => x.id === id), p = pos[id];
+  svg.classList.add("focus");
+  svg.querySelectorAll(".cst").forEach(el => el.classList.toggle("lit", w.abilities.includes(el.dataset.move)));
+  const kin = kinOf(id).strong;
+  Object.values(stars).forEach(el => { const me = el.dataset.id === id; el.classList.toggle("lit", me); el.classList.toggle("big", me); el.classList.toggle("kin", kin.includes(el.dataset.id)); });
+  document.getElementById("links").innerHTML = kin.map(k => `<line class="rel" x1="${p.x}" y1="${p.y}" x2="${pos[k].x}" y2="${pos[k].y}"/>`).join("");
+  disc.appendChild(stars[id]);               // 放大的那顆浮到最上層
+  document.querySelectorAll(".moves li").forEach(li => li.classList.toggle("lit", w.abilities.includes(li.dataset.move)));
+  // 它那一圈、它那個月、從極點到它的線、沿著它那一圈從年初畫到它
+  const a = Math.atan2(p.y - CY, p.x - CX) * 180 / Math.PI, rr = Math.hypot(p.x - CX, p.y - CY), rb = R_IN + BAND * (p.lane + .5);
+  const sweep = ((a - A0) % 360 + 360) % 360, [sx, sy] = pol(A0, rb), [ex, ey] = pol(a, rb), [l0x, l0y] = pol(a, 106), [l1x, l1y] = pol(a, rr - p.r * 3.2 - 3);
+  const ptr = document.getElementById("ptr");
+  ptr.setAttribute("d", `M${sx} ${sy}A${rb} ${rb} 0 ${sweep > 180 ? 1 : 0} 1 ${ex} ${ey}` + (rr - p.r * 3.2 - 3 > 110 ? `M${l0x} ${l0y}L${l1x} ${l1y}` : "")); ptr.classList.add("on");
+  svg.querySelectorAll(".ring.lit,.sector.lit").forEach(el => el.classList.remove("lit"));
+  svg.querySelectorAll(`.ring[data-i="${p.lane}"],.ring[data-i="${p.lane + 1}"],.sector[data-m="${monthIndex(p.d)}"]`).forEach(el => el.classList.add("lit"));
+  const d = p.d;
+  tip.innerHTML = `<h3>${esc(w.title)}</h3><p>${roc(d.getFullYear(), d.getMonth()+1)}　${w.domains.map(esc).join("・")}</p><p class="mv">${MOVES.filter(m => w.abilities.includes(m[0])).map(m => `<span>${esc(m[1])}</span>`).join("")}</p>`;
+  if (selected === id || !e) tip.classList.remove("on"); else { tip.classList.add("on"); place(e); }
+}
+function focusMove(c){
+  svg.classList.add("focus");
+  svg.querySelectorAll(".cst").forEach(el => el.classList.toggle("lit", el.dataset.move === c));
+  Object.values(stars).forEach(el => { const w = works.find(x => x.id === el.dataset.id); el.classList.toggle("lit", w.abilities.includes(c)); el.classList.remove("big", "kin"); });
+  document.getElementById("links").innerHTML = "";
+  document.querySelectorAll(".moves li").forEach(li => li.classList.toggle("lit", li.dataset.move === c));
+  document.getElementById("ptr").classList.remove("on"); tip.classList.remove("on");
+}
+function clear(){
+  svg.classList.remove("focus"); tip.classList.remove("on");
+  svg.querySelectorAll(".lit,.big,.kin").forEach(el => el.classList.remove("lit", "big", "kin"));
+  document.getElementById("links").innerHTML = "";
+  document.getElementById("ptr").classList.remove("on");
+  document.querySelectorAll(".moves li.lit").forEach(li => li.classList.remove("lit"));
+}
+function deselect(){ selected = null; clear(); closeCard(); }
+function place(e){
+  const W = tip.offsetWidth || 260, H = tip.offsetHeight || 120, off = 60;
+  let x = e.clientX + off, y = e.clientY + off;
+  if (x + W > innerWidth - 8) x = e.clientX - W - off;
+  if (y + H > innerHeight - 8) y = innerHeight - H - 8;
+  tip.style.left = x + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function placeAt(id){   // 沒有游標事件時（釘住後回來），放在那顆星旁邊
+  const b = stars[id].querySelector(".pic").getBoundingClientRect();
+  place({ clientX: b.left + b.width / 2, clientY: b.top + b.height / 2 });
+}
+function legend(){
+  const f = pos[works[0].id].d, l = pos[works[works.length-1].id].d;
+  document.querySelectorAll(".side").forEach(side => {
+    side.innerHTML = document.getElementById("side-tpl").innerHTML;
+    side.querySelector(".who").textContent = `${roc(f.getFullYear(), f.getMonth()+1)} — ${roc(l.getFullYear(), l.getMonth()+1)}，${works.length} 件。點一顆星，看它和誰相連。`;
+    const ul = side.querySelector(".moves");
+    ul.innerHTML = MOVES.map(([c, label]) => `<li data-move="${c}"><span class="g"></span>${esc(label)}<span class="n">${works.filter(w => w.abilities.includes(c)).length}</span></li>`).join("");
+    ul.querySelectorAll("li").forEach(li => {
+      li.addEventListener("pointerenter", () => focusMove(li.dataset.move));
+      li.addEventListener("pointerleave", () => { if (selected) focusWork(selected); else clear(); });
+      li.addEventListener("click", () => { selected = null; closeCard(); focusMove(li.dataset.move); });
+    });
+  });
+}
+</script>
+</body>
+</html>

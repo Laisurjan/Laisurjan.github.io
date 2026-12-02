@@ -27,8 +27,8 @@
 | `local` | 以花蓮或台灣在地真實場域／資料為素材 |
 | `collaborators` | 共同開發者 |
 | `dates` | `created`／`updated`，`approx` 表示來自檔案時間而非 git |
-| `status`、`public` | `live` 且公開才會出現在網站；`pending` 的作品留在資料裡但不顯示 |
-| `pending_reason` | 為什麼還不公開 |
+| `status`、`public` | `live` 且公開才會出現在網站；`pending`（還沒準備好）與 `retired`（決定不再展示）的作品留在資料裡但不顯示 |
+| `pending_reason` | 為什麼還不公開，或為什麼不再展示 |
 | `notes` | 查證時發現的事，含與 `app.js` 不一致之處 |
 
 ## 能力（圖譜的主軸）

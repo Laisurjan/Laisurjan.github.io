@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>賴士鈞的作品牆</title>
+<meta name="description" content="花蓮高商國文科賴士鈞，二十七件可以打開來用的作品。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#111;--mute:#777;--line:#e6e6e6;--hi:#ff4d2e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC",system-ui,sans-serif;font-weight:700;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:22px 24px 10px;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0;font-weight:900}
+.top h1 span{color:var(--mute);font-weight:700;margin-left:10px;font-size:14px}
+.sort{display:flex;gap:4px}
+.sort button{font:inherit;font-weight:700;font-size:14px;border:0;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--mute)}
+.sort button.on{background:var(--fg);color:#fff}
+.wall{padding:0 24px 40px}
+.row{padding:22px 0 6px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.rh{display:flex;align-items:baseline;gap:14px;margin:0 0 12px;flex-wrap:wrap}
+.rh h2{font-size:22px;margin:0;font-weight:900;letter-spacing:.01em}
+.rh small{color:var(--mute);font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 12px}
+.w{display:block;transition:opacity .15s}
+.w img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:#f3f3f3;transition:box-shadow .15s,transform .15s}
+.w:hover img{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.w .t{font-size:14px;margin:7px 0 0;line-height:1.35}
+.w .m{font-size:12px;color:var(--mute);font-weight:700}
+.wall.peek .w{opacity:.28}
+.wall.peek .w.same{opacity:1}
+.wall.peek .w.same img{box-shadow:0 0 0 3px var(--hi)}
+/* 年表 */
+.year{padding:8px 24px 28px;border-bottom:1px solid var(--line)}
+.year .lead{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 14px}
+.year .lead h2{font-size:26px;margin:0;font-weight:900}
+.year .lead p{margin:0;color:var(--mute);font-size:14px}
+.yscroll{overflow-x:auto}
+.ytab{border-collapse:collapse;min-width:1180px;width:100%;table-layout:fixed}
+.ytab th{font-size:13px;color:var(--mute);text-align:left;padding:0 6px 8px;font-weight:700;vertical-align:bottom}
+.ytab th.lane{width:104px;padding-left:0}
+.ytab td{border-top:1px solid var(--line);vertical-align:top;padding:6px 4px 8px}
+.ytab td.lane{font-size:14px;font-weight:900;padding-left:0;white-space:nowrap}
+.ytab td.lane small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+.ytab td.empty{background:#fafafa}
+.cell{display:flex;flex-wrap:wrap;gap:4px}
+.cell a{display:block;width:40px}
+.cell img{display:block;width:40px;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:3px;background:#f3f3f3;transition:transform .12s;transform-origin:left top}
+.cell a:hover img{transform:scale(3);position:relative;z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.cell span{display:none}
+.ytab tr.ms td{border-top:2px solid var(--fg);font-size:11.5px;color:var(--mute);line-height:1.4;padding-top:6px}
+.ytab tr.ms td.lane{color:var(--fg)}
+.ytab tr.sum td{border-top:0;padding-top:0;font-size:12px;color:var(--mute)}
+.ytab tr.sum td b{color:var(--fg)}
+footer{padding:18px 24px 48px;color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
+footer a{text-decoration:underline}
+@media (max-width:640px){
+  .top{padding:16px 16px 6px}.wall{padding:0 16px 32px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px 10px}
+  .rh h2{font-size:19px}.w .t{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>賴士鈞<span>花蓮高商　國文科教師</span></h1>
+  <div class="sort" id="sort"></div>
+</div>
+<section class="year">
+  <div class="lead"><h2 id="ylead"></h2><p id="ysub"></p></div>
+  <div class="yscroll" id="year"></div>
+</section>
+<div class="wall" id="wall"></div>
+<footer>每一格都能打開來用。截圖取自作品本身；資料在 <a href="../data/projects.json">data/projects.json</a>。年份為民國年。</footer>
+<script>
+const MOVES = [
+  ["C3","動手驗證"], ["C6","從花蓮出發"], ["C1","站進別人的處境"], ["C4","全班即時看見彼此"],
+  ["C7","交到別人手上還能用"], ["C5","拆成能練的步驟"], ["C2","從熟悉搭到陌生"], ["C9","把脈絡畫出來"], ["C8","整理給別人用"],
+];
+const SORTS = [["move","做的事"],["domain","科目"],["time","時間"]];
+const roc = iso => { const [y,m] = iso.split("-"); return `${+y-1911}/${+m}`; };
+const toDate = iso => new Date(iso.length === 7 ? iso + "-15" : iso);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D, works, mode = "move";
+
+fetch("../data/projects.json").then(r => r.json()).then(d => {
+  D = d;
+  works = d.projects.filter(p => p.public && p.status === "live").sort((a,b) => toDate(a.dates.created) - toDate(b.dates.created));
+  const saved = (() => { try { return localStorage.getItem("wall-sort"); } catch { return null; } })();
+  if (SORTS.some(s => s[0] === saved)) mode = saved;
+  renderYear(); renderSort(); render();
+});
+
+/* ---------- 年表 ---------- */
+const LANES = [
+  ["國文課", "課本是起點", ["國文"]],
+  ["歷史與原民", "", ["歷史","原住民族","地方學"]],
+  ["地理與交通", "", ["地理","交通安全"]],
+  ["生涯與社會", "", ["生涯","SEL","性平","商業","媒體識讀"]],
+  ["工具與表達", "", ["教師增能","AI 協作","學習歷程","閱讀","口語表達"]],
+];
+const MILESTONES = {
+  "114/12":"單檔網頁測驗", "115/1":"題庫闖關", "115/2":"第一個雲端即時系統、第一張互動地圖", "115/3":"老師後台",
+  "115/4":"第一個即時多人遊戲", "115/5":"課程包，Python 自動產簡報", "115/6":"第一個 3D 實驗", "115/7":"WebGL",
+  "115/9":"真實座標多機對戰、校園實測", "115/10":"真實路網與事故資料、跨校合作、學生登入使用",
+};
+function laneOf(w){ const p = w.domains[0]; const i = LANES.findIndex(l => l[2].includes(p)); return i < 0 ? LANES.length-1 : i; }
+function renderYear(){
+  const first = toDate(works[0].dates.created), last = toDate(works[works.length-1].dates.created);
+  const months = []; for (let d = new Date(first.getFullYear(), first.getMonth(), 1); d <= last; d.setMonth(d.getMonth()+1)) months.push(`${d.getFullYear()-1911}/${d.getMonth()+1}`);
+  const cell = {}; works.forEach(w => { const k = laneOf(w) + "|" + roc(w.dates.created); (cell[k] = cell[k] || []).push(w); });
+  const perMonth = m => works.filter(w => roc(w.dates.created) === m).length;
+  document.getElementById("ylead").textContent = `${months[0]} 到 ${months[months.length-1]}，${works.length} 件能打開來用的作品。`;
+  document.getElementById("ysub").textContent = "每一格是一件作品，落在做出來的月份和它的科目上。日期取自各專案的提交紀錄。";
+  const head = `<tr><th class="lane"></th>${months.map(m => `<th>${m}<br><span style="font-weight:900;color:var(--fg)">${perMonth(m) || "&nbsp;"}</span></th>`).join("")}</tr>`;
+  const body = LANES.map((l,li) => {
+    const n = works.filter(w => laneOf(w) === li).length;
+    return `<tr><td class="lane">${esc(l[0])}<small>${n} 件${l[1] ? "・" + esc(l[1]) : ""}</small></td>${months.map(m => {
+      const ws = cell[li + "|" + m] || [];
+      return `<td class="${ws.length ? "" : "empty"}"><div class="cell">${ws.map(w => `<a href="${esc(w.url)}" target="_blank" rel="noopener" title="${esc(w.title)}"><img src="shots/${w.id}.jpg" alt="" loading="lazy"><span>${esc(w.title)}</span></a>`).join("")}</div></td>`;
+    }).join("")}</tr>`;
+  }).join("");
+  const ms = `<tr class="ms"><td class="lane">第一次</td>${months.map(m => `<td>${esc(MILESTONES[m] || "")}</td>`).join("")}</tr>`;
+  document.getElementById("year").innerHTML = `<table class="ytab">${head}${body}${ms}</table>`;
+}
+
+function rows(){
+  if (mode === "move") return MOVES.map(([c,label]) => {
+    const ws = works.filter(w => w.abilities.includes(c));
+    const dom = [...new Set(ws.flatMap(w => w.domains))];
+    return { label, sub: dom.join("・"), ws };
+  });
+  if (mode === "domain"){
+    const cnt = {}; works.forEach(w => w.domains.forEach(d => cnt[d] = (cnt[d]||0)+1));
+    return Object.entries(cnt).sort((a,b) => b[1]-a[1]).map(([d,n]) => ({ label: d, sub: `${n} 件`, ws: works.filter(w => w.domains.includes(d)) }));
+  }
+  const by = {}; works.forEach(w => { const m = roc(w.dates.created); (by[m] = by[m] || []).push(w); });
+  return Object.entries(by).map(([m,ws]) => ({ label: m, sub: `${ws.length} 件`, ws }));
+}
+function render(){
+  const wall = document.getElementById("wall");
+  wall.innerHTML = rows().map(r => `<section class="row"><div class="rh"><h2>${esc(r.label)}</h2><small>${esc(r.sub)}</small></div>
+    <div class="grid">${r.ws.map(w => `<a class="w" data-id="${w.id}" href="${esc(w.url)}" target="_blank" rel="noopener">
+      <img src="shots/${w.id}.jpg" alt="${esc(w.title)}" loading="lazy">
+      <div class="t">${esc(w.title)}</div>
+      <div class="m">${roc(w.dates.created)}${mode === "domain" ? "" : "・" + w.domains.slice(0,2).map(esc).join("・")}</div>
+    </a>`).join("")}</div></section>`).join("");
+  wall.querySelectorAll(".w").forEach(a => {
+    a.addEventListener("mouseenter", () => { wall.classList.add("peek"); wall.querySelectorAll(`.w[data-id="${a.dataset.id}"]`).forEach(x => x.classList.add("same")); });
+    a.addEventListener("mouseleave", () => { wall.classList.remove("peek"); wall.querySelectorAll(".w.same").forEach(x => x.classList.remove("same")); });
+  });
+}
+function renderSort(){
+  const el = document.getElementById("sort");
+  el.innerHTML = SORTS.map(([k,l]) => `<button data-k="${k}" class="${k===mode?"on":""}">${l}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { mode = b.dataset.k; try { localStorage.setItem("wall-sort", mode); } catch {} renderSort(); render(); window.scrollTo({top:0}); }));
+}
+</script>
+</body>
+</html>
